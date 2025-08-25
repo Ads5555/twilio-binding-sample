@@ -1,0 +1,110 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net9.0-ios</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>true</ImplicitUsings>
+		<IsBindingProject>true</IsBindingProject>
+		<RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
+
+		<!--
+      Enable trim analyzers for class libraries.
+      To learn more, see:
+    https://learn.microsoft.com/dotnet/core/deploying/trimming/prepare-libraries-for-trimming
+    -->
+		<IsTrimmable>true</IsTrimmable>
+	</PropertyGroup>
+
+	<Target Name="DownloadTwilioCommonLib" BeforeTargets="Build"
+	  Condition="!Exists('TwilioCommonLib.xcframework')">
+		<DownloadFile
+		  SourceUrl="https://github.com/twilio/twilsock-ios/releases/download/v2.1.1/twilio-commonLib-ios-2.1.1-rc2.zip"
+		  DestinationFolder="$(MSBuildProjectDirectory)">
+			<Output TaskParameter="DownloadedFile" ItemName="Content" />
+		</DownloadFile>
+		<Unzip
+		  ZipFilePath="twilio-commonLib-ios-2.1.1-rc2.zip"
+		  ExtractionPath="$(MSBuildProjectDirectory)"
+    />
+		<Delete Files="twilio-commonLib-ios-2.1.1-rc2.zip" />
+	</Target>
+
+	<Target Name="DownloadTwilioConversationsClient" BeforeTargets="Build"
+	  Condition="!Exists('TwilioConversationsClient.xcframework')">
+		<DownloadFile
+		  SourceUrl="https://github.com/twilio/conversations-ios/releases/download/v4.0.4/twilio-conversations-ios-4.0.4-rc3.zip"
+		  DestinationFolder="$(MSBuildProjectDirectory)">
+			<Output TaskParameter="DownloadedFile" ItemName="Content" />
+		</DownloadFile>
+		<Unzip
+		  ZipFilePath="twilio-conversations-ios-4.0.4-rc3.zip"
+		  ExtractionPath="$(MSBuildProjectDirectory)"
+    />
+		<RemoveDir Directories="Documentation" />
+		<RemoveDir Directories="__MACOSX" />
+		<Delete Files="twilio-conversations-ios-4.0.4-rc3.zip" />
+	</Target>
+
+	<Target Name="DownloadTwilioStateMachine" BeforeTargets="Build"
+	  Condition="!Exists('TwilioStateMachine.xcframework')">
+		<DownloadFile
+		  SourceUrl="https://github.com/twilio/twilsock-ios/releases/download/v2.1.1/twilio-stateMachine-ios-2.1.1-rc2.zip"
+		  DestinationFolder="$(MSBuildProjectDirectory)">
+			<Output TaskParameter="DownloadedFile" ItemName="Content" />
+		</DownloadFile>
+		<Unzip
+		  ZipFilePath="twilio-stateMachine-ios-2.1.1-rc2.zip"
+		  ExtractionPath="$(MSBuildProjectDirectory)"
+    />
+		<Delete Files="twilio-stateMachine-ios-2.1.1-rc2.zip" />
+	</Target>
+
+	<Target Name="DownloadTwilsockLib" BeforeTargets="Build"
+	  Condition="!Exists('TwilioTwilsockLib.xcframework')">
+		<DownloadFile
+		  SourceUrl="https://github.com/twilio/twilsock-ios/releases/download/v2.1.1/twilio-twilsock-ios-2.1.1-rc2.zip"
+		  DestinationFolder="$(MSBuildProjectDirectory)">
+			<Output TaskParameter="DownloadedFile" ItemName="Content" />
+		</DownloadFile>
+		<Unzip
+		  ZipFilePath="twilio-twilsock-ios-2.1.1-rc2.zip"
+		  ExtractionPath="$(MSBuildProjectDirectory)"
+    />
+
+		<Delete Files="twilio-twilsock-ios-2.1.1-rc2.zip" />
+	</Target>
+
+	<Target Name="DownloadCleanup" BeforeTargets="Build"
+	  AfterTargets=" DownloadTwilioCommonLib,DownloadTwilioConversationsClient,DownloadTwilioStateMachine,DownloadTwilsockLib">
+		<Delete Condition="Exists('changelog.url')" Files="changelog.url" />
+		<Delete Condition="Exists('NOTICE.txt')" Files="NOTICE.txt" />
+	</Target>
+
+
+	<Target Name="Build">
+		<ItemGroup>
+			<!-- The main library, retrieved from here - https://github.com/twilio/conversations-ios/releases -->
+			<NativeReference Include="TwilioConversationsClient.xcframework">
+				<Kind>Framework</Kind>
+				<StripBitcode>true</StripBitcode>
+			</NativeReference>
+			<!-- Dependencies, retrieved from here - https://github.com/twilio/twilsock-ios/releases -->
+			<NativeReference Include="TwilioTwilsockLib.xcframework">
+				<Kind>Framework</Kind>
+				<StripBitcode>true</StripBitcode>
+			</NativeReference>
+			<NativeReference Include="TwilioCommonLib.xcframework">
+				<Kind>Framework</Kind>
+				<StripBitcode>true</StripBitcode>
+			</NativeReference>
+			<NativeReference Include="TwilioStateMachine.xcframework">
+				<Kind>Framework</Kind>
+				<StripBitcode>true</StripBitcode>
+			</NativeReference>
+		</ItemGroup>
+	</Target>
+
+	<ItemGroup>
+		<ObjcBindingApiDefinition Include="ApiDefinition.cs" />
+		<ObjcBindingCoreSource Include="StructsAndEnums.cs" />
+	</ItemGroup>
+</Project>
