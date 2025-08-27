@@ -135,4 +135,3 @@
 #*.filters   merge=binary
 #*.vcxitems  merge=binary
 
-mobility-services/MobilityPortal/src/swagger/*.ts text eol=lf

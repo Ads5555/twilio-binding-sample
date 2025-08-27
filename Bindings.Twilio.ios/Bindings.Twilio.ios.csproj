@@ -14,7 +14,7 @@
 		<IsTrimmable>true</IsTrimmable>
 	</PropertyGroup>
 
-	<Target Name="DownloadTwilioCommonLib" BeforeTargets="Build"
+	<Target Name="DownloadTwilioCommonLib" BeforeTargets="AddNativeReferences"
 	  Condition="!Exists('TwilioCommonLib.xcframework')">
 		<DownloadFile
 		  SourceUrl="https://github.com/twilio/twilsock-ios/releases/download/v2.1.1/twilio-commonLib-ios-2.1.1-rc2.zip"
@@ -28,7 +28,7 @@
 		<Delete Files="twilio-commonLib-ios-2.1.1-rc2.zip" />
 	</Target>
 
-	<Target Name="DownloadTwilioConversationsClient" BeforeTargets="Build"
+	<Target Name="DownloadTwilioConversationsClient" BeforeTargets="AddNativeReferences"
 	  Condition="!Exists('TwilioConversationsClient.xcframework')">
 		<DownloadFile
 		  SourceUrl="https://github.com/twilio/conversations-ios/releases/download/v4.0.4/twilio-conversations-ios-4.0.4-rc3.zip"
@@ -44,7 +44,7 @@
 		<Delete Files="twilio-conversations-ios-4.0.4-rc3.zip" />
 	</Target>
 
-	<Target Name="DownloadTwilioStateMachine" BeforeTargets="Build"
+	<Target Name="DownloadTwilioStateMachine" BeforeTargets="AddNativeReferences"
 	  Condition="!Exists('TwilioStateMachine.xcframework')">
 		<DownloadFile
 		  SourceUrl="https://github.com/twilio/twilsock-ios/releases/download/v2.1.1/twilio-stateMachine-ios-2.1.1-rc2.zip"
@@ -58,7 +58,7 @@
 		<Delete Files="twilio-stateMachine-ios-2.1.1-rc2.zip" />
 	</Target>
 
-	<Target Name="DownloadTwilsockLib" BeforeTargets="Build"
+	<Target Name="DownloadTwilsockLib" BeforeTargets="AddNativeReferences"
 	  Condition="!Exists('TwilioTwilsockLib.xcframework')">
 		<DownloadFile
 		  SourceUrl="https://github.com/twilio/twilsock-ios/releases/download/v2.1.1/twilio-twilsock-ios-2.1.1-rc2.zip"
@@ -73,14 +73,14 @@
 		<Delete Files="twilio-twilsock-ios-2.1.1-rc2.zip" />
 	</Target>
 
-	<Target Name="DownloadCleanup" BeforeTargets="Build"
+	<Target Name="DownloadCleanup" BeforeTargets="AddNativeReferences"
 	  AfterTargets=" DownloadTwilioCommonLib,DownloadTwilioConversationsClient,DownloadTwilioStateMachine,DownloadTwilsockLib">
 		<Delete Condition="Exists('changelog.url')" Files="changelog.url" />
 		<Delete Condition="Exists('NOTICE.txt')" Files="NOTICE.txt" />
 	</Target>
 
 
-	<Target Name="Build">
+	<Target Name="AddNativeReferences" BeforeTargets="BeforeBuild">
 		<ItemGroup>
 			<!-- The main library, retrieved from here - https://github.com/twilio/conversations-ios/releases -->
 			<NativeReference Include="TwilioConversationsClient.xcframework">
